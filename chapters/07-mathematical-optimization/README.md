@@ -49,7 +49,7 @@ Suppose orders have no fixed fee. Alex buys quantities q(t) and ends each period
 
 Mathematical formulations are presented as scalable vector equations, with expandable text equivalents for accessibility.
 
-![Minimize   Σ[t=1 to T\] (c(t) × q(t) + h(t) × I(t))  Subject to: I(t) = I(t−1) + q(t) − d(t)     for every t 0 ≤ q(t) ≤ U(t)                for every t I(t) ≥ 0                       for every t I(0) = initial stock](equations/lp-formulation.svg)
+![Linear programming model](equations/lp-formulation-typeset.svg)
 
 <details>
 <summary>Accessible equation text</summary>
@@ -85,7 +85,7 @@ Now restore the ₹10 fixed fee. Buying one bar and buying 100 bars both trigger
 
 Introduce a binary variable y(t), equal to one when an order is activated.
 
-![Minimize   Σ[t=1 to T\] (c(t) × q(t) + K(t) × y(t) + h(t) × I(t))  Subject to: I(t) = I(t−1) + q(t) − d(t) 0 ≤ q(t) ≤ M(t) × y(t) I(t) ≥ 0 y(t) ∈ {0, 1}](equations/milp-formulation.svg)
+![Mixed-integer linear programming model](equations/milp-formulation-typeset.svg)
 
 <details>
 <summary>Accessible equation text</summary>
@@ -106,7 +106,7 @@ If y(t) = 0, the linking constraint forces q(t) = 0. If an order is positive, y(
 
 For our uncapacitated, zero-terminal-stock example, a valid tight upper bound is remaining total demand:
 
-![M(t) = Σ[k=t to T\] d(k)](equations/big-m.svg)
+![Remaining demand bound](equations/big-m-typeset.svg)
 
 <details>
 <summary>Accessible equation text</summary>
@@ -131,7 +131,7 @@ A solver such as Gurobi can first relax binary restrictions to obtain an LP boun
 
 For a nonzero incumbent objective in a minimization model, the commonly used relative gap is:
 
-![Relative gap = |incumbent − bound| / |incumbent|](equations/relative-gap.svg)
+![Relative MIP gap](equations/relative-gap-typeset.svg)
 
 <details>
 <summary>Accessible equation text</summary>
@@ -152,7 +152,7 @@ The classical uncapacitated Wagner–Whitin problem chooses order periods and qu
 
 An order at period i can cover demand through period j. Its relevant cost for a positive total order is:
 
-![G(i,j) = K + h × Σ[k=i to j\] (k−i) × d(k)](equations/interval-cost.svg)
+![Replenishment interval cost](equations/interval-cost-typeset.svg)
 
 <details>
 <summary>Accessible equation text</summary>
@@ -171,7 +171,7 @@ Why multiply by k−i? A bar purchased on day 1 for day 3 is held overnight twic
 
 Let V(j) be the minimum cost of satisfying periods 1 through j with zero ending stock.
 
-![V(0) = 0 V(j) = min[i=1 to j\] { V(i−1) + G(i,j) }](equations/dp-recurrence.svg)
+![Dynamic programming recurrence](equations/dp-recurrence-typeset.svg)
 
 <details>
 <summary>Accessible equation text</summary>
@@ -220,7 +220,7 @@ The classical uncapacitated lot-sizing DP does not automatically solve capacitat
 
 Hard demand fulfillment may be impossible. In a lost-sales formulation, introduce nonnegative lost demand L(t), with L(t) ≤ d(t).
 
-![I(t) = I(t−1) + q(t) − d(t) + L(t) Additional objective term = Σ[t\] p(t) × L(t)](equations/lost-sales.svg)
+![Lost sales balance and penalty](equations/lost-sales-typeset.svg)
 
 <details>
 <summary>Accessible equation text</summary>
@@ -236,7 +236,7 @@ With appropriate positive costs, this permits economic trade-offs. If simultaneo
 
 A unit fill-rate target beta can also be expressed for a known demand horizon:
 
-![Σ[t\] L(t) ≤ (1−beta) × Σ[t\] d(t)](equations/fill-rate.svg)
+![Fill rate constraint](equations/fill-rate-typeset.svg)
 
 <details>
 <summary>Accessible equation text</summary>
