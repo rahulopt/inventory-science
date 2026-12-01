@@ -14,7 +14,7 @@ An open-source learning and research repository connecting inventory theory, mat
 | [06](chapters/06-demand-forecasting/README.md) | Demand forecasting | Baselines, intermittent demand, censoring, leakage, rolling-origin evaluation | Started |
 | [07](chapters/07-mathematical-optimization/README.md) | Mathematical optimization | LP, MILP, dynamic programming, Wagner–Whitin, rolling horizon | Started |
 | [08](chapters/08-multi-echelon-inventory/README.md) | Multi-echelon inventory | Echelon stock, risk pooling, allocation, transshipment, network model | Started |
-| 09 | Optimization under uncertainty | Stochastic, robust and distributionally robust optimization | Planned |
+| [09](chapters/09-optimization-under-uncertainty/README.md) | Optimization under uncertainty | Stochastic, robust, DRO, recourse, VSS and EVPI | Started |
 | 10 | Machine learning | Predict-then-optimize, decision-focused learning, RL | Planned |
 | 11 | Specialized systems | Perishables, spare parts, prepacks, inventory routing | Planned |
 | 12 | Research implementations | Independent reproduction, benchmarks and extensions | Planned |
