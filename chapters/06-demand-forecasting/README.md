@@ -43,16 +43,16 @@ Let y_t denote demand observed at time t and h denote the forecast horizon.
 
 Use the last observed demand for every future period.
 
-```math
-\hat{y}_{t+h\vert t}=y_t
+```text
+ŷ(t+h | t) = y(t)
 ```
 
 ### Seasonal naive
 
 For a seasonal period m, repeat the most recently observed complete season.
 
-```math
-\hat{y}_{t+h\vert t}=y_{t+h-m\lceil h/m\rceil}
+```text
+ŷ(t+h | t) = y(t+h − m × ceil(h/m))
 ```
 
 For daily data with weekly seasonality, m = 7.
@@ -61,8 +61,8 @@ For daily data with weekly seasonality, m = 7.
 
 Average the latest w observations; this basic version gives a flat forecast at every horizon.
 
-```math
-\hat{y}_{t+h\vert t}=\frac{1}{w}\sum_{j=0}^{w-1}y_{t-j}
+```text
+ŷ(t+h | t) = (1/w) × Σ[j=0 to w−1] y(t−j)
 ```
 
 A larger window smooths noise but responds more slowly to changes.
@@ -71,12 +71,12 @@ A larger window smooths noise but responds more slowly to changes.
 
 Give more weight to recent observations, using a smoothing parameter alpha between zero and one.
 
-```math
-\ell_t=\alpha y_t+(1-\alpha)\ell_{t-1}
+```text
+ℓ(t) = α × y(t) + (1−α) × ℓ(t−1)
 ```
 
-```math
-\hat{y}_{t+h\vert t}=\ell_t
+```text
+ŷ(t+h | t) = ℓ(t)
 ```
 
 If yesterday's smoothed level is 10, today's actual demand is 16 and alpha is 0.3, the updated level is 11.8.
@@ -109,16 +109,16 @@ Alex also stocks a rare gift box. Daily demand might look like [0, 0, 3, 0, 0, 0
 
 A standard moving average may miss the structure. Croston's method separately smooths nonzero demand sizes and intervals between nonzero demands, updating at positive demand events.
 
-```math
-\hat{y}=\frac{\hat{z}}{\hat{p}}
+```text
+ŷ = ẑ / p̂
 ```
 
 Here z is estimated positive demand size and p is estimated inter-demand interval. The classic estimate has bias; the SBA variant applies the factor (1-alpha/2) under its conventional assumptions. TSB instead smooths demand occurrence probability every period and positive size when a demand event occurs.
 
 Another approach is a hurdle model:
 
-```math
-\mathrm{E}[D]=P(D>0)\mathrm{E}[D\vert D>0]
+```text
+E[D] = P(D > 0) × E[D | D > 0]
 ```
 
 These methods estimate demand differently; their point predictions are not automatically probability distributions or reorder points.
@@ -127,8 +127,8 @@ These methods estimate demand differently; their point predictions are not autom
 
 Alex stocks five bars. Eight customers want one, but only five sales appear in the database.
 
-```math
-S_t=\min(D_t,A_t)
+```text
+S(t) = min(D(t), A(t))
 ```
 
 Here S is observed sales, D is latent demand, and A is available stock in a simple lost-sales system.
@@ -172,24 +172,24 @@ Use the same origins and horizons for all models. Tune hyperparameters on valida
 
 Define error as forecast minus actual; positive bias indicates overforecasting.
 
-```math
-e_t=\hat{y}_t-y_t
+```text
+e(t) = ŷ(t) − y(t)
 ```
 
-```math
-\mathrm{MAE}=\frac{1}{n}\sum_{t=1}^{n}|e_t|
+```text
+MAE = (1/n) × Σ[t=1 to n] |e(t)|
 ```
 
-```math
-\mathrm{RMSE}=\sqrt{\frac{1}{n}\sum_{t=1}^{n}e_t^2}
+```text
+RMSE = √[(1/n) × Σ[t=1 to n] e(t)²]
 ```
 
-```math
-\mathrm{Bias}=\frac{1}{n}\sum_{t=1}^{n}e_t
+```text
+Bias = (1/n) × Σ[t=1 to n] e(t)
 ```
 
-```math
-\mathrm{WAPE}=\frac{\sum_{t}|e_t|}{\sum_{t} y_t}
+```text
+WAPE = Σ[t] |e(t)| / Σ[t] y(t)
 ```
 
 WAPE assumes nonnegative actual demand and is undefined when total actual demand is zero. MAPE divides by individual actual observations and is problematic with zero or small demand. MASE scales errors using a training-set naive benchmark; its denominator must be nonzero. RMSE penalizes large errors more heavily than MAE.
@@ -206,14 +206,15 @@ If Alex orders after today's sales and replenishment takes L days, the simulator
 
 For H future periods, the expected total demand is the sum of their expected values.
 
-```math
-\hat{D}_{t,H}=\sum_{h=1}^{H}\hat{y}_{t+h\vert t}
+```text
+D̂(t,H) = Σ[h=1 to H] ŷ(t+h | t)
 ```
 
 Forecast errors can be correlated across horizons. The variance of the cumulative error includes covariance terms, not just individual variances.
 
-```math
-\mathrm{Var}(\sum_{h=1}^{H}e_h)=\sum_{h=1}^{H}\mathrm{Var}(e_h)+2\sum_{i<j}\mathrm{Cov}(e_i,e_j)
+```text
+Var(Σ[h=1 to H] e(h)) = Σ[h=1 to H] Var(e(h))
+                       + 2 × Σ[i<j] Cov(e(i), e(j))
 ```
 
 Evaluate forecasts for cumulative lead-time or protection-period demand as well as individual daily predictions.
@@ -224,14 +225,14 @@ A point forecast cannot describe the entire uncertainty distribution. A quantile
 
 For quantile level tau, define u as actual minus predicted quantile. Pinball loss is
 
-```math
-L_{\tau}(u)=\max(\tau u,(\tau-1)u)
+```text
+Lτ(u) = max(τ × u, (τ−1) × u)
 ```
 
 The newsvendor model from Chapter 4 connects the cost ratio to a demand quantile:
 
-```math
-\tau=\frac{C_u}{C_u+C_o}
+```text
+τ = Cᵤ / (Cᵤ + Cₒ)
 ```
 
 For a one-period newsvendor with the stated assumptions, the corresponding conditional demand quantile is an optimal stock quantity. For multi-period systems, operational constraints and inventory states also matter.
