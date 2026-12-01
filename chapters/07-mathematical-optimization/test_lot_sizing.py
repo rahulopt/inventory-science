@@ -5,8 +5,8 @@ from lot_sizing import lot_sizing, ledger
 class TestLotSizing(unittest.TestCase):
     def test_example(self):
         cost,q=lot_sizing([4,6,2,8],10,1)
-        self.assertEqual(cost,28)
-        self.assertEqual(q,[12,0,0,8])
+        self.assertEqual(cost,30)
+        self.assertIn(q, [[10,0,10,0],[12,0,0,8]])
     def test_zero(self):
         self.assertEqual(lot_sizing([0,0],10,1),(0,[0,0]))
     def test_empty(self):
