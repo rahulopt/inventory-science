@@ -37,17 +37,17 @@ A **probability mass function (PMF)** gives probabilities of individual outcomes
 
 The cumulative distribution function (CDF) works for either type:
 
-$$
+```math
 F_D(x)=P(D\le x).
-$$
+```
 
 For the chocolate example, F(8) = 0.3 and F(10) = 0.7. A stock quantity of 10 therefore covers all demand with probability 0.7.
 
 For a continuous demand approximation with density f:
 
-$$
+```math
 F_D(x)=\int_{-\infty}^{x}f_D(u)\,du.
-$$
+```
 
 A quantile is the smallest value at which the CDF reaches a specified probability. The 90th percentile of our discrete example is 12 bars.
 
@@ -55,17 +55,17 @@ A quantile is the smallest value at which the CDF reaches a specified probabilit
 
 What is the long-run average daily demand? Multiply each possible outcome by its probability and add:
 
-$$
-\mathbb E[D]=\sum_d dP(D=d)=10.
-$$
+```math
+\mathbb{E}[D]=\sum_d dP(D=d)=10.
+```
 
 Expected demand need not equal actual demand on any particular day.
 
 Variance measures squared deviations from the mean:
 
-$$
-\operatorname{Var}(D)=\mathbb E[(D-\mathbb E[D])^2]=4.8.
-$$
+```math
+\operatorname{Var}(D)=\mathbb{E}[(D-\mathbb{E}[D])^2]=4.8.
+```
 
 The standard deviation is sqrt(4.8), approximately 2.19 bars.
 
@@ -84,15 +84,15 @@ Suppose 20% of days are rainy. On rainy days, the probability of high demand is 
 
 By the law of total probability,
 
-$$
+```math
 P(H)=P(H\mid R)P(R)+P(H\mid R^c)P(R^c)=0.34.
-$$
+```
 
 If Alex observes high demand, what is the probability that the day was rainy?
 
-$$
+```math
 P(R\mid H)=\frac{P(H\mid R)P(R)}{P(H)}=\frac{0.02}{0.34}\approx0.0588.
-$$
+```
 
 Bayes' theorem updates probabilities when new information is observed. Weather, promotions and holidays may help explain demand, but association alone does not establish causation.
 
@@ -112,9 +112,9 @@ Bayes' theorem updates probabilities when new information is observed. Weather, 
 
 Suppose daily demand has a Poisson distribution with rate 2:
 
-$$
+```math
 P(D=k)=e^{-2}\frac{2^k}{k!},\qquad k=0,1,\ldots
-$$
+```
 
 The probability of no requests is e^(-2), approximately 0.1353. Both mean and variance are 2.
 
@@ -124,13 +124,13 @@ If the observed variance greatly exceeds the mean, a negative binomial model or 
 
 Now Alex operates two shops. Let X and Y be their daily demands.
 
-$$
-\mathbb E[X+Y]=\mathbb E[X]+\mathbb E[Y]
-$$
+```math
+\mathbb{E}[X+Y]=\mathbb{E}[X]+\mathbb{E}[Y]
+```
 
-$$
+```math
 \operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y).
-$$
+```
 
 Suppose both have standard deviation 4. If independent, combined standard deviation is sqrt(32), approximately 5.66. If perfectly positively correlated, it is 8.
 
@@ -142,24 +142,26 @@ Independence implies zero covariance when the relevant moments exist; zero covar
 
 Alex must wait three days for replenishment. Suppose daily demands are independent and identically distributed with mean 10 and standard deviation 4.
 
-$$
+```math
 D_L=\sum_{t=1}^{L}D_t
-$$
+```
 
 For fixed lead time L:
 
-$$
-\mathbb E[D_L]=L\mu,\qquad
+```math
+\begin{aligned}
+\mathbb{E}[D_L]=L\mu,\qquad
 \operatorname{Var}(D_L)=L\sigma^2.
-$$
+\end{aligned}
+```
 
 Thus, for three days, mean demand is 30 and standard deviation is sqrt(48), approximately 6.93.
 
 Under a normal approximation, a 95% lead-time coverage target gives
 
-$$
-ROP=\mu L+1.645\sigma\sqrt L\approx41.4.
-$$
+```math
+ROP=\mu L+1.645\sigma\sqrt{L}\approx41.4.
+```
 
 ![Normal approximation and safety stock](images/lead-time-demand.svg)
 
@@ -169,10 +171,12 @@ Round up to 42 if inventory is counted in whole bars. This is a coverage probabi
 
 If lead time L is random, independent of an iid daily demand sequence, then
 
-$$
-\mathbb E[D_L]=\mu\mathbb E[L],\qquad
-\operatorname{Var}(D_L)=\sigma^2\mathbb E[L]+\mu^2\operatorname{Var}(L).
-$$
+```math
+\begin{aligned}
+\mathbb{E}[D_L]=\mu\mathbb{E}[L],\qquad
+\operatorname{Var}(D_L)=\sigma^2\mathbb{E}[L]+\mu^2\operatorname{Var}(L).
+\end{aligned}
+```
 
 This assumes nonnegative integer lead times and finite moments. Correlated demand or dependence between demand and lead time requires a different calculation.
 
@@ -184,15 +188,15 @@ Suppose actual uncensored demands over five days are 8, 12, 10, 6, and 14.
 
 The sample mean is
 
-$$
-\bar d=\frac1n\sum_{t=1}^n d_t=10.
-$$
+```math
+\bar{d}=\frac{1}{n}\sum_{t=1}^n d_t=10.
+```
 
 The sample variance is
 
-$$
-s^2=\frac1{n-1}\sum_{t=1}^n(d_t-\bar d)^2=10.
-$$
+```math
+s^2=\frac{1}{n-1}\sum_{t=1}^n(d_t-\bar{d})^2=10.
+```
 
 Sample standard deviation is approximately 3.16. With iid observations, the sample mean estimates population mean and the sample variance is unbiased for population variance. These are estimates, not known population parameters.
 
@@ -202,9 +206,9 @@ For iid Poisson demand, both methods give the sample mean as the estimate of the
 
 For observations d_1,...,d_n, the log-likelihood is
 
-$$
+```math
 \ell(\lambda)=-n\lambda+\left(\sum_t d_t\right)\log\lambda-\sum_t\log(d_t!).
-$$
+```
 
 Differentiating and solving gives the interior maximum at the sample mean when the sum of demand is positive. If every observation is zero, the maximum is at the boundary lambda = 0 (when included).
 
@@ -212,17 +216,17 @@ Differentiating and solving gives the interior maximum at the sample mean when t
 
 Under iid normal observations with unknown variance, a two-sided confidence interval for mean demand is
 
-$$
-\bar d\pm t_{1-\alpha/2,n-1}\frac{s}{\sqrt n}.
-$$
+```math
+\bar{d}\pm t_{1-\alpha/2,n-1}\frac{s}{\sqrt{n}}.
+```
 
 It quantifies uncertainty in the estimated mean, not the range of future daily demand. A 95% confidence procedure covers the fixed true mean in 95% of repeated samples under its assumptions.
 
 Alex may also test whether average demand has changed from 10. A one-sample t statistic is
 
-$$
-T=\frac{\bar d-10}{s/\sqrt n}.
-$$
+```math
+T=\frac{\bar{d}-10}{s/\sqrt{n}}.
+```
 
 A small p-value is evidence against the null model, not the probability that the null is true. Check independence, distributional assumptions and practical significance before changing replenishment policies.
 
@@ -232,9 +236,9 @@ The law of large numbers explains why sample averages stabilize as the sample si
 
 For iid observations with finite nonzero variance, the central limit theorem gives
 
-$$
-\frac{\sqrt n(\bar D_n-\mu)}{\sigma}\xrightarrow{d}N(0,1).
-$$
+```math
+\frac{\sqrt{n}(\bar{D}_n-\mu)}{\sigma}\xrightarrow{d}N(0,1).
+```
 
 This does not mean individual demand observations become normally distributed. It describes the limiting distribution of the standardized sample mean.
 
@@ -244,9 +248,9 @@ Alex had five bars, sold all five, and closed the shop. Was demand exactly five?
 
 Under lost sales,
 
-$$
+```math
 S_t=\min(D_t,A_t),
-$$
+```
 
 where A_t is available inventory. Stockouts censor demand observations. Fitting a demand distribution directly to fulfilled sales can underestimate true demand.
 
