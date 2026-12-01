@@ -12,7 +12,7 @@ An open-source learning and research repository connecting inventory theory, mat
 | [04](chapters/04-stochastic-inventory/README.md) | Stochastic inventory | Newsvendor, base stock, (s,S), (Q,R), lost sales and stochastic lead times | Started |
 | [05](chapters/05-inventory-simulation/README.md) | Simulation | Daily simulator, Monte Carlo, policy evaluation, automated test suite | Started |
 | [06](chapters/06-demand-forecasting/README.md) | Demand forecasting | Baselines, intermittent demand, censoring, leakage, rolling-origin evaluation | Started |
-| 07 | Mathematical optimization | LP, MILP, dynamic programming, lot sizing | Planned |
+| [07](chapters/07-mathematical-optimization/README.md) | Mathematical optimization | LP, MILP, dynamic programming, Wagner–Whitin, rolling horizon | Started |
 | 08 | Multi-echelon inventory | Risk pooling, allocation, transshipment | Planned |
 | 09 | Optimization under uncertainty | Stochastic, robust and distributionally robust optimization | Planned |
 | 10 | Machine learning | Predict-then-optimize, decision-focused learning, RL | Planned |
