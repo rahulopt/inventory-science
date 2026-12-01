@@ -30,14 +30,9 @@ Let:
 
 ### Picture the inventory
 
-~~~text
-Stock
- Q |╲       ╲       ╲
-   | ╲      |╲      |╲
-   |  ╲     | ╲     | ╲
- 0 +---╲----+--╲----+--╲----> Time
-       receipt   receipt
-~~~
+![Inventory cycle showing constant depletion and instantaneous replenishment](images/eoq-inventory-cycle.svg)
+
+*Figure 2.1 — Stock decreases linearly between receipts. The dashed midpoint is average inventory, Q/2.*
 
 Inventory falls steadily from Q to zero, then replenishes. Its time average is Q/2. There are D/Q orders per year in the long-run model.
 
@@ -46,6 +41,10 @@ C(Q)=\frac{KD}{Q}+\frac{hQ}{2}
 $$
 
 The first term is annual ordering cost; the second is annual holding cost. Constant annual purchase cost is omitted because it does not change the optimal quantity.
+
+![Ordering, holding and total annual cost versus order quantity](images/eoq-cost-curves.svg)
+
+*Figure 2.2 — Ordering cost falls as batch size grows, holding cost rises, and the total relevant cost reaches its minimum at EOQ.*
 
 ### Become the optimizer
 
