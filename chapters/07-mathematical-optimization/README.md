@@ -13,7 +13,7 @@ Alex could order every day, or buy several days' demand together.
 | Strategy | Order quantities | Setup cost | Holding cost | Total |
 |---|---|---:|---:|---:|
 | Order daily | 4, 6, 2, 8 | ₹40 | ₹0 | ₹40 |
-| Order everything on day 1 | 20, 0, 0, 0 | ₹10 | ₹42 | ₹52 |
+| Order everything on day 1 | 20, 0, 0, 0 | ₹10 | ₹34 | ₹44 |
 | Group selected days | 12, 0, 0, 8 | ₹20 | ₹10 | ₹30 |
 
 **Think:** Is there a systematic way to discover the third plan rather than guessing?
