@@ -47,7 +47,12 @@ A feasible solution satisfies all constraints. An optimal solution is a feasible
 
 Suppose orders have no fixed fee. Alex buys quantities q(t) and ends each period with inventory I(t). Demand d(t), purchase cost c(t) and holding rate h(t) are known.
 
-All equations in this chapter use readable text notation instead of the GitHub LaTeX renderer.
+Mathematical formulations are presented as scalable vector equations, with expandable text equivalents for accessibility.
+
+![Minimize   Σ[t=1 to T\] (c(t) × q(t) + h(t) × I(t))  Subject to: I(t) = I(t−1) + q(t) − d(t)     for every t 0 ≤ q(t) ≤ U(t)                for every t I(t) ≥ 0                       for every t I(0) = initial stock](equations/lp-formulation.svg)
+
+<details>
+<summary>Accessible equation text</summary>
 
 ```text
 Minimize   Σ[t=1 to T] (c(t) × q(t) + h(t) × I(t))
@@ -58,6 +63,8 @@ I(t) = I(t−1) + q(t) − d(t)     for every t
 I(t) ≥ 0                       for every t
 I(0) = initial stock
 ```
+
+</details>
 
 U(t) is purchasing capacity. A terminal stock requirement can be included when appropriate.
 
@@ -78,6 +85,11 @@ Now restore the ₹10 fixed fee. Buying one bar and buying 100 bars both trigger
 
 Introduce a binary variable y(t), equal to one when an order is activated.
 
+![Minimize   Σ[t=1 to T\] (c(t) × q(t) + K(t) × y(t) + h(t) × I(t))  Subject to: I(t) = I(t−1) + q(t) − d(t) 0 ≤ q(t) ≤ M(t) × y(t) I(t) ≥ 0 y(t) ∈ {0, 1}](equations/milp-formulation.svg)
+
+<details>
+<summary>Accessible equation text</summary>
+
 ```text
 Minimize   Σ[t=1 to T] (c(t) × q(t) + K(t) × y(t) + h(t) × I(t))
 
@@ -88,13 +100,22 @@ I(t) ≥ 0
 y(t) ∈ {0, 1}
 ```
 
+</details>
+
 If y(t) = 0, the linking constraint forces q(t) = 0. If an order is positive, y(t) must be one. A positive fixed fee discourages activating an unused order. This implication alone does not prohibit y(t) = 1 with q(t) = 0.
 
 For our uncapacitated, zero-terminal-stock example, a valid tight upper bound is remaining total demand:
 
+![M(t) = Σ[k=t to T\] d(k)](equations/big-m.svg)
+
+<details>
+<summary>Accessible equation text</summary>
+
 ```text
 M(t) = Σ[k=t to T] d(k)
 ```
+
+</details>
 
 With capacity, use a tighter valid bound where possible. If terminal stock is permitted or disposal exists, the bound must be reconsidered. Arbitrarily huge big-M values can weaken the relaxation and create numerical difficulties.
 
@@ -110,9 +131,16 @@ A solver such as Gurobi can first relax binary restrictions to obtain an LP boun
 
 For a nonzero incumbent objective in a minimization model, the commonly used relative gap is:
 
+![Relative gap = |incumbent − bound| / |incumbent|](equations/relative-gap.svg)
+
+<details>
+<summary>Accessible equation text</summary>
+
 ```text
 Relative gap = |incumbent − bound| / |incumbent|
 ```
+
+</details>
 
 Check solver-specific handling of zero objectives and termination statuses. A time limit does not imply optimality or infeasibility. A feasible incumbent may still exist.
 
@@ -124,9 +152,16 @@ The classical uncapacitated Wagner–Whitin problem chooses order periods and qu
 
 An order at period i can cover demand through period j. Its relevant cost for a positive total order is:
 
+![G(i,j) = K + h × Σ[k=i to j\] (k−i) × d(k)](equations/interval-cost.svg)
+
+<details>
+<summary>Accessible equation text</summary>
+
 ```text
 G(i,j) = K + h × Σ[k=i to j] (k−i) × d(k)
 ```
+
+</details>
 
 A zero-demand interval can be covered without ordering or setup cost.
 
@@ -136,10 +171,17 @@ Why multiply by k−i? A bar purchased on day 1 for day 3 is held overnight twic
 
 Let V(j) be the minimum cost of satisfying periods 1 through j with zero ending stock.
 
+![V(0) = 0 V(j) = min[i=1 to j\] { V(i−1) + G(i,j) }](equations/dp-recurrence.svg)
+
+<details>
+<summary>Accessible equation text</summary>
+
 ```text
 V(0) = 0
 V(j) = min[i=1 to j] { V(i−1) + G(i,j) }
 ```
+
+</details>
 
 Store the minimizing i to reconstruct the orders. This recurrence evaluates all possible last replenishment intervals. With precomputed interval costs it can be implemented in O(T²) time; the deliberately simple accompanying Python version recomputes interval sums, so its worst-case time is O(T³).
 
@@ -178,18 +220,32 @@ The classical uncapacitated lot-sizing DP does not automatically solve capacitat
 
 Hard demand fulfillment may be impossible. In a lost-sales formulation, introduce nonnegative lost demand L(t), with L(t) ≤ d(t).
 
+![I(t) = I(t−1) + q(t) − d(t) + L(t) Additional objective term = Σ[t\] p(t) × L(t)](equations/lost-sales.svg)
+
+<details>
+<summary>Accessible equation text</summary>
+
 ```text
 I(t) = I(t−1) + q(t) − d(t) + L(t)
 Additional objective term = Σ[t] p(t) × L(t)
 ```
 
+</details>
+
 With appropriate positive costs, this permits economic trade-offs. If simultaneous withholding and shortages are physically forbidden, enforce the intended fulfillment logic explicitly or verify that the objective makes such solutions dominated under the given assumptions.
 
 A unit fill-rate target beta can also be expressed for a known demand horizon:
 
+![Σ[t\] L(t) ≤ (1−beta) × Σ[t\] d(t)](equations/fill-rate.svg)
+
+<details>
+<summary>Accessible equation text</summary>
+
 ```text
 Σ[t] L(t) ≤ (1−beta) × Σ[t] d(t)
 ```
+
+</details>
 
 A target can itself create infeasibility. Backorders require a separate state and cannot be treated as identical to lost sales.
 
