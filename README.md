@@ -10,7 +10,7 @@ An open-source learning and research repository connecting inventory theory, mat
 | [02](chapters/02-classical-inventory-models/README.md) | Classical models | EOQ, EPQ, discounts, reorder point, safety stock, review policies | Started |
 | [03](chapters/03-probability-and-statistics/README.md) | Probability and statistics | Distributions, estimation, uncertainty, risk pooling, lead-time demand | Started |
 | [04](chapters/04-stochastic-inventory/README.md) | Stochastic inventory | Newsvendor, base stock, (s,S), (Q,R), lost sales and stochastic lead times | Started |
-| 05 | Simulation | Monte Carlo, state transitions, policy evaluation | Planned |
+| [05](chapters/05-inventory-simulation/README.md) | Simulation | Daily simulator, Monte Carlo, policy evaluation, automated test suite | Started |
 | 06 | Demand forecasting | Time series, intermittent demand, censoring | Planned |
 | 07 | Mathematical optimization | LP, MILP, dynamic programming, lot sizing | Planned |
 | 08 | Multi-echelon inventory | Risk pooling, allocation, transshipment | Planned |
