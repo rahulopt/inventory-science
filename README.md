@@ -1,0 +1,34 @@
+# Inventory Science: From Fundamentals to Research
+
+An open-source learning and research repository connecting inventory theory, mathematics, Python, optimization, and reproducible experiments.
+
+## Curriculum
+
+| Chapter | Topic | Coverage | Status |
+|---|---|---|---|
+| [01](chapters/01-inventory-fundamentals/README.md) | Inventory fundamentals | Stock types, flows, costs, KPIs | Started |
+| 02 | Classical models | EOQ, EPQ, discounts, reorder point | Planned |
+| 03 | Probability and statistics | Distributions, estimation, uncertainty | Planned |
+| 04 | Stochastic inventory | Newsvendor, base stock, (s,S), (Q,R) | Planned |
+| 05 | Simulation | Monte Carlo, state transitions, policy evaluation | Planned |
+| 06 | Demand forecasting | Time series, intermittent demand, censoring | Planned |
+| 07 | Mathematical optimization | LP, MILP, dynamic programming, lot sizing | Planned |
+| 08 | Multi-echelon inventory | Risk pooling, allocation, transshipment | Planned |
+| 09 | Optimization under uncertainty | Stochastic, robust and distributionally robust optimization | Planned |
+| 10 | Machine learning | Predict-then-optimize, decision-focused learning, RL | Planned |
+| 11 | Specialized systems | Perishables, spare parts, prepacks, inventory routing | Planned |
+| 12 | Research implementations | Independent reproduction, benchmarks and extensions | Planned |
+
+## Learning format
+
+Each chapter will include definitions, assumptions, mathematical derivations, numerical examples, Python implementations where useful, tests, exercises and references.
+
+## Research roadmap
+
+The first planned reproduction is Jiu, Li and Luo (2026), *Robust optimization of prepack-based inventory control and demand fulfillment for two-echelon e-commerce distribution networks*, European Journal of Operational Research. [DOI](https://doi.org/10.1016/j.ejor.2026.08.020).
+
+Implementations will be independently written and clearly distinguished from original authors' results. Experimental claims require documented inputs, solver settings, random seeds and validation. No publisher PDFs or restricted datasets will be redistributed without permission.
+
+## Project status
+
+Early development. Planned chapters and research experiments are not yet implemented.
