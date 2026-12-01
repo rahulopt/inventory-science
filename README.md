@@ -13,7 +13,7 @@ An open-source learning and research repository connecting inventory theory, mat
 | [05](chapters/05-inventory-simulation/README.md) | Simulation | Daily simulator, Monte Carlo, policy evaluation, automated test suite | Started |
 | [06](chapters/06-demand-forecasting/README.md) | Demand forecasting | Baselines, intermittent demand, censoring, leakage, rolling-origin evaluation | Started |
 | [07](chapters/07-mathematical-optimization/README.md) | Mathematical optimization | LP, MILP, dynamic programming, Wagner–Whitin, rolling horizon | Started |
-| 08 | Multi-echelon inventory | Risk pooling, allocation, transshipment | Planned |
+| [08](chapters/08-multi-echelon-inventory/README.md) | Multi-echelon inventory | Echelon stock, risk pooling, allocation, transshipment, network model | Started |
 | 09 | Optimization under uncertainty | Stochastic, robust and distributionally robust optimization | Planned |
 | 10 | Machine learning | Predict-then-optimize, decision-focused learning, RL | Planned |
 | 11 | Specialized systems | Perishables, spare parts, prepacks, inventory routing | Planned |
