@@ -64,7 +64,7 @@ Expected demand need not equal actual demand on any particular day.
 Variance measures squared deviations from the mean:
 
 ```math
-\operatorname{Var}(D)=\mathbb{E}[(D-\mathbb{E}[D])^2]=4.8.
+\mathrm{Var}(D)=\mathbb{E}[(D-\mathbb{E}[D])^2]=4.8.
 ```
 
 The standard deviation is sqrt(4.8), approximately 2.19 bars.
@@ -129,7 +129,7 @@ Now Alex operates two shops. Let X and Y be their daily demands.
 ```
 
 ```math
-\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y).
+\mathrm{Var}(X+Y)=\mathrm{Var}(X)+\mathrm{Var}(Y)+2\mathrm{Cov}(X,Y).
 ```
 
 Suppose both have standard deviation 4. If independent, combined standard deviation is sqrt(32), approximately 5.66. If perfectly positively correlated, it is 8.
@@ -151,7 +151,7 @@ For fixed lead time L:
 ```math
 \begin{aligned}
 \mathbb{E}[D_L]=L\mu,\qquad
-\operatorname{Var}(D_L)=L\sigma^2.
+\mathrm{Var}(D_L)=L\sigma^2.
 \end{aligned}
 ```
 
@@ -174,7 +174,7 @@ If lead time L is random, independent of an iid daily demand sequence, then
 ```math
 \begin{aligned}
 \mathbb{E}[D_L]=\mu\mathbb{E}[L],\qquad
-\operatorname{Var}(D_L)=\sigma^2\mathbb{E}[L]+\mu^2\operatorname{Var}(L).
+\mathrm{Var}(D_L)=\sigma^2\mathbb{E}[L]+\mu^2\mathrm{Var}(L).
 \end{aligned}
 ```
 
