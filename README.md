@@ -7,7 +7,7 @@ An open-source learning and research repository connecting inventory theory, mat
 | Chapter | Topic | Coverage | Status |
 |---|---|---|---|
 | [01](chapters/01-inventory-fundamentals/README.md) | Inventory fundamentals | Stock types, flows, costs, KPIs | Started |
-| 02 | Classical models | EOQ, EPQ, discounts, reorder point | Planned |
+| [02](chapters/02-classical-inventory-models/README.md) | Classical models | EOQ, EPQ, discounts, reorder point, safety stock, review policies | Started |
 | 03 | Probability and statistics | Distributions, estimation, uncertainty | Planned |
 | 04 | Stochastic inventory | Newsvendor, base stock, (s,S), (Q,R) | Planned |
 | 05 | Simulation | Monte Carlo, state transitions, policy evaluation | Planned |
