@@ -19,6 +19,8 @@ package = importlib.util.module_from_spec(package_spec)
 package.__path__ = [str(ROOT / "models")]
 sys.modules[package_name] = package
 deterministic = importlib.import_module(f"{package_name}.deterministic")
+solver = importlib.import_module(f"{package_name}.solver")
+solution = importlib.import_module(f"{package_name}.solution")
 
 @pytest.mark.parametrize("filename", [
     "hand_calculated_1sku.json",
@@ -28,16 +30,16 @@ def test_baseline(filename):
     data = validation.load_instance(ROOT / "data/instances" / filename)
     model, variables, components = deterministic.build_model(data)
     try:
-        model.Params.OutputFlag = 0
-        model.Params.MIPGap = 0
-        model.Params.FeasibilityTol = 1e-8
-        model.Params.IntFeasTol = 1e-8
-        model.optimize()
+        solver.solve_model(model)
         assert model.Status == gp.GRB.OPTIMAL
         assert model.ConstrVio <= 1e-6
         assert model.IntVio <= 1e-6
         assert model.BoundVio <= 1e-6
         costs = {name: expr.getValue() for name, expr in components.items()}
+        report = solution.extract_solution(model, variables, components)
+        assert report["objective"] == pytest.approx(model.ObjVal)
+        assert report["costs"] == pytest.approx(costs)
+        assert set(report["variables"]) == set(variables)
         assert len(costs) == 10
         assert sum(costs.values()) == pytest.approx(model.ObjVal)
         print(filename, model.ObjVal, costs)
