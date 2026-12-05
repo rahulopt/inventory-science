@@ -1,4 +1,5 @@
 import importlib.util
+import sys
 from pathlib import Path
 import pytest
 
@@ -12,7 +13,12 @@ def load_module(name, path):
 
 gp = pytest.importorskip("gurobipy")
 validation = load_module("prepack_validation", "data/validation.py")
-deterministic = load_module("prepack_deterministic", "models/deterministic.py")
+package_name = "_prepack_inventory_models"
+package_spec = importlib.util.spec_from_loader(package_name, loader=None, is_package=True)
+package = importlib.util.module_from_spec(package_spec)
+package.__path__ = [str(ROOT / "models")]
+sys.modules[package_name] = package
+deterministic = importlib.import_module(f"{package_name}.deterministic")
 
 @pytest.mark.parametrize("filename", [
     "hand_calculated_1sku.json",
