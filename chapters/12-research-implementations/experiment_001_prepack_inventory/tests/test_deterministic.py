@@ -1,0 +1,42 @@
+import importlib.util
+from pathlib import Path
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def load_module(name, path):
+    spec = importlib.util.spec_from_file_location(name, ROOT / path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+gp = pytest.importorskip("gurobipy")
+validation = load_module("prepack_validation", "data/validation.py")
+deterministic = load_module("prepack_deterministic", "models/deterministic.py")
+
+@pytest.mark.parametrize("filename", [
+    "hand_calculated_1sku.json",
+    "synthetic_2sku_3pack_3period.json",
+])
+def test_baseline(filename):
+    data = validation.load_instance(ROOT / "data/instances" / filename)
+    model, variables, components = deterministic.build_model(data)
+    try:
+        model.Params.OutputFlag = 0
+        model.Params.MIPGap = 0
+        model.optimize()
+        assert model.Status == gp.GRB.OPTIMAL
+        assert model.ConstrVio <= 1e-6
+        assert model.IntVio <= 1e-6
+        assert model.BoundVio <= 1e-6
+        costs = {name: expr.getValue() for name, expr in components.items()}
+        assert len(costs) == 10
+        assert sum(costs.values()) == pytest.approx(model.ObjVal)
+        print(filename, model.ObjVal, costs)
+        if filename == "hand_calculated_1sku.json":
+            assert model.ObjVal == pytest.approx(12)
+            assert variables["w"]["PA", "F1", 1].X == pytest.approx(1)
+            assert variables["q"]["A", "F1", "Z1", 1].X == pytest.approx(8)
+            assert variables["z"]["A", "F1", 2].X == pytest.approx(2)
+    finally:
+        model.dispose()
