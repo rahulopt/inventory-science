@@ -21,6 +21,7 @@ sys.modules[package_name] = package
 deterministic = importlib.import_module(f"{package_name}.deterministic")
 solver = importlib.import_module(f"{package_name}.solver")
 solution = importlib.import_module(f"{package_name}.solution")
+validator = importlib.import_module(f"{package_name}.solution_validator")
 
 @pytest.mark.parametrize("filename", [
     "hand_calculated_1sku.json",
@@ -37,6 +38,9 @@ def test_baseline(filename):
         assert model.BoundVio <= 1e-6
         costs = {name: expr.getValue() for name, expr in components.items()}
         report = solution.extract_solution(model, variables, components)
+        checked = validator.validate_solution(data, report)
+        assert checked["valid"], checked["violations"]
+        assert not validator.validate_solution(data, dict(report, objective=report["objective"] + 1))["valid"]
         assert report["objective"] == pytest.approx(model.ObjVal)
         assert report["costs"] == pytest.approx(costs)
         assert set(report["variables"]) == set(variables)
