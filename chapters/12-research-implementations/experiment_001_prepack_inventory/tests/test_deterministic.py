@@ -35,6 +35,8 @@ def test_baseline(filename):
         assert len(costs) == 10
         assert sum(costs.values()) == pytest.approx(model.ObjVal)
         print(filename, model.ObjVal, costs)
+        if filename == "synthetic_2sku_3pack_3period.json":
+            assert model.ObjVal == pytest.approx(169.5, abs=1e-6, rel=0)
         if filename == "hand_calculated_1sku.json":
             assert model.ObjVal == pytest.approx(12)
             assert variables["w"]["PA", "F1", 1].X == pytest.approx(1)
