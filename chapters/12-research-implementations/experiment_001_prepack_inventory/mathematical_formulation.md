@@ -39,63 +39,63 @@ Functional policy arguments are suppressed for readability.
 
 **(1) Minimum order quantity**
 
-$
+```math
 \sum_{p\in P_i}u_p^t\geq MOQ_i^t
-$
+```
 
 **(2) RDC capacity**
 
-$
+```math
 \sum_i\left[y_i^t+\sum_p n_{ip}(x_p^t+u_p^{t-l_p})\right]\leq Y
-$
+```
 
 **(3) FDC capacity**
 
-$
+```math
 \sum_i\left[z_{ij}^t+\sum_p n_{ip}w_{pj}^t+o_{ij}^t\right]\leq Z_j
-$
+```
 
 **(4) Prepack balance**
 
-$
+```math
 x_p^{t+1}=x_p^t+u_p^{t-l_p}-v_p^t-\sum_j w_{pj}^t
-$
+```
 
 **(5) RDC loose balance**
 
-$
+```math
 y_i^{t+1}=y_i^t+\sum_p n_{ip}v_p^t-\sum_j o_{ij}^t-\sum_k r_{ik}^t
-$
+```
 
 **(6) FDC balance**
 
-$
+```math
 z_{ij}^{t+1}=z_{ij}^t+\sum_p n_{ip}w_{pj}^t+o_{ij}^t-\sum_k q_{ijk}^t
-$
+```
 
 **(7) Demand satisfaction**
 
-$
+```math
 \sum_j q_{ijk}^t+r_{ik}^t+s_{ik}^t=d_{ik}^t
-$
+```
 
 **(8) Integer domains**
 
-$
+```math
 u_p^t,v_p^t,w_{pj}^t,x_p^{t+1}\in\mathbb{Z}_{\geq 0}
-$
+```
 
 **(9) Continuous domains**
 
-$
+```math
 o_{ij}^t,q_{ijk}^t,r_{ik}^t,s_{ik}^t,y_i^{t+1},z_{ij}^{t+1}\in\mathbb{R}_{\geq 0}
-$
+```
 
 Constraints apply for every free index. Initial states are fixed data. Capacity is checked before unpacking/allocation at RDC and after allocation but before fulfillment at FDC. Pack allocation includes unpacking at FDC.
 
 ## Operational cost
 
-$$
+```math
 \begin{aligned}
 \Psi={}&\sum_{t,p}c_p^t u_p^t+\sum_{t,p}g_p^t v_p^t\\
 &+\sum_{t,p,j}a_{pj}^t w_{pj}^t+\sum_{t,i,j}A_{ij}^t o_{ij}^t\\
@@ -104,7 +104,7 @@ $$
 &+\sum_{t,p}h_p^t x_p^{t+1}+\sum_{t,i}\hat h_i^t y_i^{t+1}\\
 &+\sum_{t,i,j}H_{ij}^t z_{ij}^{t+1}
 \end{aligned}
-$$
+```
 
 The ten coefficients correspond respectively to procurement, RDC unpacking, intact allocation, loose allocation, FDC fulfillment, RDC fulfillment, drop-shipping, RDC pack holding, RDC loose holding and FDC holding. Holding is charged on closing stock.
 
@@ -123,9 +123,10 @@ For t-l_p < 1, use explicit exogenous pipeline arrivals; otherwise use the corre
 MOQ mode published: equation (1) as printed.
 MOQ mode sku_units:
 
-$$
+```math
 \sum_p n_{ip}u_p^t\geq MOQ_i^t
-$$
+```
+
 The second mode is an explicitly labeled alternative motivated by the prose, not a verified correction.
 
 ## Hand-worked validation fixture (synthetic)
