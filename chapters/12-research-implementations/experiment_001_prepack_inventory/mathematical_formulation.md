@@ -7,12 +7,12 @@ Source: Jiu, Li and Luo, EJOR 337 (2027), pp. 1039–1042, Sections 4–5. DOI: 
 | Symbol | Meaning |
 |---|---|
 | I, P, J, K, T | SKUs, pack types, FDCs, customer zones, periods |
-| P_i | Packs containing SKU i |
-| n_ip | Units of SKU i per pack p (zero if absent) |
-| l_p | Procurement lead time |
-| MOQ_it | Period-specific minimum commitment |
-| Y, Z_j | RDC and FDC storage capacities in SKU units |
-| d_ikt | Demand |
+| $P_i$ | Packs containing SKU i |
+| $n_{ip}$ | Units of SKU i per pack p (zero if absent) |
+| $l_p$ | Procurement lead time |
+| $MOQ_i^t$ | Period-specific minimum commitment |
+| $Y, Z_j$ | RDC and FDC storage capacities in SKU units |
+| $d_{ik}^t$ | Demand |
 
 All sums below run over the corresponding index sets unless restricted. Time is indexed 1 through T; closing states use t+1.
 
@@ -20,16 +20,16 @@ All sums below run over the corresponding index sets unless restricted. Time is 
 
 | Variable | Meaning | Domain |
 |---|---|---|
-| u_pt | Pack procurement | Nonnegative integer |
-| v_pt | RDC unpacking | Nonnegative integer |
-| w_pjt | Intact allocation | Nonnegative integer |
-| o_ijt | Loose allocation | Nonnegative real |
-| q_ijkt | FDC fulfillment | Nonnegative real |
-| r_ikt | RDC fulfillment | Nonnegative real |
-| s_ikt | Drop-shipping | Nonnegative real |
-| x_pt | Opening RDC pack inventory | Nonnegative integer |
-| y_it | Opening RDC loose inventory | Nonnegative real |
-| z_ijt | Opening FDC loose inventory | Nonnegative real |
+| $u_p^t$ | Pack procurement | Nonnegative integer |
+| $v_p^t$ | RDC unpacking | Nonnegative integer |
+| $w_{pj}^t$ | Intact allocation | Nonnegative integer |
+| $o_{ij}^t$ | Loose allocation | Nonnegative real |
+| $q_{ijk}^t$ | FDC fulfillment | Nonnegative real |
+| $r_{ik}^t$ | RDC fulfillment | Nonnegative real |
+| $s_{ik}^t$ | Drop-shipping | Nonnegative real |
+| $x_p^t$ | Opening RDC pack inventory | Nonnegative integer |
+| $y_i^t$ | Opening RDC loose inventory | Nonnegative real |
+| $z_{ij}^t$ | Opening FDC loose inventory | Nonnegative real |
 
 The source's fulfillment prose appears to swap RDC and FDC labels; the balances and objective unambiguously associate q with FDC and r with RDC. We follow the equations.
 
@@ -37,34 +37,74 @@ The source's fulfillment prose appears to swap RDC and FDC labels; the balances 
 
 Functional policy arguments are suppressed for readability.
 
-```text
-(1) sum_{p in P_i} u_pt >= MOQ_it
-(2) sum_i [y_it + sum_p n_ip (x_pt + u_p,t-l_p)] <= Y
-(3) sum_i [z_ijt + sum_p n_ip w_pjt + o_ijt] <= Z_j
-(4) x_p,t+1 = x_pt + u_p,t-l_p - v_pt - sum_j w_pjt
-(5) y_i,t+1 = y_it + sum_p n_ip v_pt - sum_j o_ijt - sum_k r_ikt
-(6) z_ij,t+1 = z_ijt + sum_p n_ip w_pjt + o_ijt - sum_k q_ijkt
-(7) sum_j q_ijkt + r_ikt + s_ikt = d_ikt
-(8) u, v, w, x_next: nonnegative integers
-(9) o, q, r, s, y_next, z_next: nonnegative reals
-```
+**(1) Minimum order quantity**
+
+$
+\sum_{p\in P_i}u_p^t\geq MOQ_i^t
+$
+
+**(2) RDC capacity**
+
+$
+\sum_i\left[y_i^t+\sum_p n_{ip}(x_p^t+u_p^{t-l_p})\right]\leq Y
+$
+
+**(3) FDC capacity**
+
+$
+\sum_i\left[z_{ij}^t+\sum_p n_{ip}w_{pj}^t+o_{ij}^t\right]\leq Z_j
+$
+
+**(4) Prepack balance**
+
+$
+x_p^{t+1}=x_p^t+u_p^{t-l_p}-v_p^t-\sum_j w_{pj}^t
+$
+
+**(5) RDC loose balance**
+
+$
+y_i^{t+1}=y_i^t+\sum_p n_{ip}v_p^t-\sum_j o_{ij}^t-\sum_k r_{ik}^t
+$
+
+**(6) FDC balance**
+
+$
+z_{ij}^{t+1}=z_{ij}^t+\sum_p n_{ip}w_{pj}^t+o_{ij}^t-\sum_k q_{ijk}^t
+$
+
+**(7) Demand satisfaction**
+
+$
+\sum_j q_{ijk}^t+r_{ik}^t+s_{ik}^t=d_{ik}^t
+$
+
+**(8) Integer domains**
+
+$
+u_p^t,v_p^t,w_{pj}^t,x_p^{t+1}\in\mathbb{Z}_{\geq 0}
+$
+
+**(9) Continuous domains**
+
+$
+o_{ij}^t,q_{ijk}^t,r_{ik}^t,s_{ik}^t,y_i^{t+1},z_{ij}^{t+1}\in\mathbb{R}_{\geq 0}
+$
 
 Constraints apply for every free index. Initial states are fixed data. Capacity is checked before unpacking/allocation at RDC and after allocation but before fulfillment at FDC. Pack allocation includes unpacking at FDC.
 
 ## Operational cost
 
-```text
-Psi = sum_{t,p} c_pt u_pt
-    + sum_{t,p} g_pt v_pt
-    + sum_{t,p,j} a_pjt w_pjt
-    + sum_{t,i,j} A_ijt o_ijt
-    + sum_{t,i,j,k} f_ijkt q_ijkt
-    + sum_{t,i,k} F_ikt r_ikt
-    + sum_{t,i,k} b_ikt s_ikt
-    + sum_{t,p} h_pt x_p,t+1
-    + sum_{t,i} hhat_it y_i,t+1
-    + sum_{t,i,j} H_ijt z_ij,t+1
-```
+$$
+\begin{aligned}
+\Psi={}&\sum_{t,p}c_p^t u_p^t+\sum_{t,p}g_p^t v_p^t\\
+&+\sum_{t,p,j}a_{pj}^t w_{pj}^t+\sum_{t,i,j}A_{ij}^t o_{ij}^t\\
+&+\sum_{t,i,j,k}f_{ijk}^t q_{ijk}^t\\
+&+\sum_{t,i,k}F_{ik}^t r_{ik}^t+\sum_{t,i,k}b_{ik}^t s_{ik}^t\\
+&+\sum_{t,p}h_p^t x_p^{t+1}+\sum_{t,i}\hat h_i^t y_i^{t+1}\\
+&+\sum_{t,i,j}H_{ij}^t z_{ij}^{t+1}
+\end{aligned}
+$$
 
 The ten coefficients correspond respectively to procurement, RDC unpacking, intact allocation, loose allocation, FDC fulfillment, RDC fulfillment, drop-shipping, RDC pack holding, RDC loose holding and FDC holding. Holding is charged on closing stock.
 
@@ -81,7 +121,11 @@ Replace random demand with fixed input d, minimize Psi and retain equality (7). 
 For t-l_p < 1, use explicit exogenous pipeline arrivals; otherwise use the corresponding earlier procurement decision. Include procurement cost for orders placed within the horizon even if arrival is beyond it; no terminal value or extra terminal constraint in the initial baseline. These boundary conventions are proposed for our implementation and must be compared against published benchmark settings.
 
 MOQ mode published: equation (1) as printed.
-MOQ mode sku_units: sum_p n_ip u_pt >= MOQ_it.
+MOQ mode sku_units:
+
+$$
+\sum_p n_{ip}u_p^t\geq MOQ_i^t
+$$
 The second mode is an explicitly labeled alternative motivated by the prose, not a verified correction.
 
 ## Hand-worked validation fixture (synthetic)
