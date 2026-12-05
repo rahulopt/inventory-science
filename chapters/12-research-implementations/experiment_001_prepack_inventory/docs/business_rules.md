@@ -4,7 +4,7 @@ These IDs map to the published constraints in [mathematical formulation](../math
 
 | ID | Business rule | Business equation / check |
 |---|---|---|
-| BR-001 | Minimum procurement commitment | Eligible packs ordered must meet the minimum commitment. SKU-unit interpretation is an alternative pending clarification. |
+| BR-001 | Minimum procurement commitment | For each SKU and period, the count of ordered packs containing that SKU must meet the minimum commitment (research reproduction default). Counting constituent SKU units is an optional production extension; author intent remains unconfirmed. |
 | BR-002 | RDC capacity | Opening loose units + units contained in opening and arriving packs must not exceed RDC capacity. |
 | BR-003 | FDC capacity | Opening loose units + units in incoming packs + incoming loose units must not exceed FDC capacity. |
 | BR-004 | Pack inventory conservation | Closing packs = opening packs + arriving packs - unpacked packs - transferred packs. |
