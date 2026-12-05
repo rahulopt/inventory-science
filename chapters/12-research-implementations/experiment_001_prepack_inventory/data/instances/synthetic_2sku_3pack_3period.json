@@ -1,0 +1,858 @@
+{
+  "sku": [
+    {
+      "sku_id": "A",
+      "name": "SKU A"
+    },
+    {
+      "sku_id": "B",
+      "name": "SKU B"
+    }
+  ],
+  "pack": [
+    {
+      "pack_id": "PA",
+      "lead_time": 1
+    },
+    {
+      "pack_id": "PB",
+      "lead_time": 2
+    },
+    {
+      "pack_id": "PAB",
+      "lead_time": 1
+    }
+  ],
+  "pack_composition": [
+    {
+      "pack_id": "PA",
+      "sku_id": "A",
+      "units_per_pack": 10
+    },
+    {
+      "pack_id": "PB",
+      "sku_id": "B",
+      "units_per_pack": 10
+    },
+    {
+      "pack_id": "PAB",
+      "sku_id": "A",
+      "units_per_pack": 5
+    },
+    {
+      "pack_id": "PAB",
+      "sku_id": "B",
+      "units_per_pack": 5
+    }
+  ],
+  "fdc": [
+    {
+      "fdc_id": "F1",
+      "capacity": 40
+    },
+    {
+      "fdc_id": "F2",
+      "capacity": 40
+    }
+  ],
+  "zone": [
+    {
+      "zone_id": "Z1",
+      "name": "Z1"
+    },
+    {
+      "zone_id": "Z2",
+      "name": "Z2"
+    }
+  ],
+  "period": [
+    {
+      "period_id": 1
+    },
+    {
+      "period_id": 2
+    },
+    {
+      "period_id": 3
+    }
+  ],
+  "configuration": [
+    {
+      "singleton": "baseline",
+      "rdc_capacity": 100,
+      "moq_mode": "published",
+      "currency": "INR",
+      "period_duration": "day"
+    }
+  ],
+  "demand": [
+    {
+      "sku_id": "A",
+      "zone_id": "Z1",
+      "period_id": 1,
+      "quantity": 4
+    },
+    {
+      "sku_id": "A",
+      "zone_id": "Z2",
+      "period_id": 1,
+      "quantity": 5
+    },
+    {
+      "sku_id": "B",
+      "zone_id": "Z1",
+      "period_id": 1,
+      "quantity": 5
+    },
+    {
+      "sku_id": "B",
+      "zone_id": "Z2",
+      "period_id": 1,
+      "quantity": 6
+    },
+    {
+      "sku_id": "A",
+      "zone_id": "Z1",
+      "period_id": 2,
+      "quantity": 5
+    },
+    {
+      "sku_id": "A",
+      "zone_id": "Z2",
+      "period_id": 2,
+      "quantity": 6
+    },
+    {
+      "sku_id": "B",
+      "zone_id": "Z1",
+      "period_id": 2,
+      "quantity": 6
+    },
+    {
+      "sku_id": "B",
+      "zone_id": "Z2",
+      "period_id": 2,
+      "quantity": 7
+    },
+    {
+      "sku_id": "A",
+      "zone_id": "Z1",
+      "period_id": 3,
+      "quantity": 6
+    },
+    {
+      "sku_id": "A",
+      "zone_id": "Z2",
+      "period_id": 3,
+      "quantity": 7
+    },
+    {
+      "sku_id": "B",
+      "zone_id": "Z1",
+      "period_id": 3,
+      "quantity": 7
+    },
+    {
+      "sku_id": "B",
+      "zone_id": "Z2",
+      "period_id": 3,
+      "quantity": 8
+    }
+  ],
+  "moq": [
+    {
+      "sku_id": "A",
+      "period_id": 1,
+      "minimum": 1
+    },
+    {
+      "sku_id": "B",
+      "period_id": 1,
+      "minimum": 1
+    },
+    {
+      "sku_id": "A",
+      "period_id": 2,
+      "minimum": 0
+    },
+    {
+      "sku_id": "B",
+      "period_id": 2,
+      "minimum": 0
+    },
+    {
+      "sku_id": "A",
+      "period_id": 3,
+      "minimum": 0
+    },
+    {
+      "sku_id": "B",
+      "period_id": 3,
+      "minimum": 0
+    }
+  ],
+  "initial_pack_stock": [
+    {
+      "pack_id": "PA",
+      "quantity": 1
+    },
+    {
+      "pack_id": "PB",
+      "quantity": 1
+    },
+    {
+      "pack_id": "PAB",
+      "quantity": 1
+    }
+  ],
+  "initial_rdc_stock": [
+    {
+      "sku_id": "A",
+      "quantity": 0
+    },
+    {
+      "sku_id": "B",
+      "quantity": 0
+    }
+  ],
+  "initial_fdc_stock": [
+    {
+      "sku_id": "A",
+      "fdc_id": "F1",
+      "quantity": 0
+    },
+    {
+      "sku_id": "A",
+      "fdc_id": "F2",
+      "quantity": 0
+    },
+    {
+      "sku_id": "B",
+      "fdc_id": "F1",
+      "quantity": 0
+    },
+    {
+      "sku_id": "B",
+      "fdc_id": "F2",
+      "quantity": 0
+    }
+  ],
+  "pipeline_arrivals": [
+    {
+      "pack_id": "PB",
+      "period_id": 2,
+      "quantity": 1
+    }
+  ],
+  "pack_cost": [
+    {
+      "pack_id": "PA",
+      "period_id": 1,
+      "procurement": 20,
+      "unpacking": 2,
+      "holding": 1
+    },
+    {
+      "pack_id": "PB",
+      "period_id": 1,
+      "procurement": 20,
+      "unpacking": 2,
+      "holding": 1
+    },
+    {
+      "pack_id": "PAB",
+      "period_id": 1,
+      "procurement": 18,
+      "unpacking": 2,
+      "holding": 1
+    },
+    {
+      "pack_id": "PA",
+      "period_id": 2,
+      "procurement": 20,
+      "unpacking": 2,
+      "holding": 1
+    },
+    {
+      "pack_id": "PB",
+      "period_id": 2,
+      "procurement": 20,
+      "unpacking": 2,
+      "holding": 1
+    },
+    {
+      "pack_id": "PAB",
+      "period_id": 2,
+      "procurement": 18,
+      "unpacking": 2,
+      "holding": 1
+    },
+    {
+      "pack_id": "PA",
+      "period_id": 3,
+      "procurement": 20,
+      "unpacking": 2,
+      "holding": 1
+    },
+    {
+      "pack_id": "PB",
+      "period_id": 3,
+      "procurement": 20,
+      "unpacking": 2,
+      "holding": 1
+    },
+    {
+      "pack_id": "PAB",
+      "period_id": 3,
+      "procurement": 18,
+      "unpacking": 2,
+      "holding": 1
+    }
+  ],
+  "pack_transfer_cost": [
+    {
+      "pack_id": "PA",
+      "fdc_id": "F1",
+      "period_id": 1,
+      "cost": 3
+    },
+    {
+      "pack_id": "PA",
+      "fdc_id": "F2",
+      "period_id": 1,
+      "cost": 3
+    },
+    {
+      "pack_id": "PB",
+      "fdc_id": "F1",
+      "period_id": 1,
+      "cost": 3
+    },
+    {
+      "pack_id": "PB",
+      "fdc_id": "F2",
+      "period_id": 1,
+      "cost": 3
+    },
+    {
+      "pack_id": "PAB",
+      "fdc_id": "F1",
+      "period_id": 1,
+      "cost": 3
+    },
+    {
+      "pack_id": "PAB",
+      "fdc_id": "F2",
+      "period_id": 1,
+      "cost": 3
+    },
+    {
+      "pack_id": "PA",
+      "fdc_id": "F1",
+      "period_id": 2,
+      "cost": 3
+    },
+    {
+      "pack_id": "PA",
+      "fdc_id": "F2",
+      "period_id": 2,
+      "cost": 3
+    },
+    {
+      "pack_id": "PB",
+      "fdc_id": "F1",
+      "period_id": 2,
+      "cost": 3
+    },
+    {
+      "pack_id": "PB",
+      "fdc_id": "F2",
+      "period_id": 2,
+      "cost": 3
+    },
+    {
+      "pack_id": "PAB",
+      "fdc_id": "F1",
+      "period_id": 2,
+      "cost": 3
+    },
+    {
+      "pack_id": "PAB",
+      "fdc_id": "F2",
+      "period_id": 2,
+      "cost": 3
+    },
+    {
+      "pack_id": "PA",
+      "fdc_id": "F1",
+      "period_id": 3,
+      "cost": 3
+    },
+    {
+      "pack_id": "PA",
+      "fdc_id": "F2",
+      "period_id": 3,
+      "cost": 3
+    },
+    {
+      "pack_id": "PB",
+      "fdc_id": "F1",
+      "period_id": 3,
+      "cost": 3
+    },
+    {
+      "pack_id": "PB",
+      "fdc_id": "F2",
+      "period_id": 3,
+      "cost": 3
+    },
+    {
+      "pack_id": "PAB",
+      "fdc_id": "F1",
+      "period_id": 3,
+      "cost": 3
+    },
+    {
+      "pack_id": "PAB",
+      "fdc_id": "F2",
+      "period_id": 3,
+      "cost": 3
+    }
+  ],
+  "loose_transfer_cost": [
+    {
+      "sku_id": "A",
+      "fdc_id": "F1",
+      "period_id": 1,
+      "cost": 1
+    },
+    {
+      "sku_id": "A",
+      "fdc_id": "F2",
+      "period_id": 1,
+      "cost": 1
+    },
+    {
+      "sku_id": "B",
+      "fdc_id": "F1",
+      "period_id": 1,
+      "cost": 1
+    },
+    {
+      "sku_id": "B",
+      "fdc_id": "F2",
+      "period_id": 1,
+      "cost": 1
+    },
+    {
+      "sku_id": "A",
+      "fdc_id": "F1",
+      "period_id": 2,
+      "cost": 1
+    },
+    {
+      "sku_id": "A",
+      "fdc_id": "F2",
+      "period_id": 2,
+      "cost": 1
+    },
+    {
+      "sku_id": "B",
+      "fdc_id": "F1",
+      "period_id": 2,
+      "cost": 1
+    },
+    {
+      "sku_id": "B",
+      "fdc_id": "F2",
+      "period_id": 2,
+      "cost": 1
+    },
+    {
+      "sku_id": "A",
+      "fdc_id": "F1",
+      "period_id": 3,
+      "cost": 1
+    },
+    {
+      "sku_id": "A",
+      "fdc_id": "F2",
+      "period_id": 3,
+      "cost": 1
+    },
+    {
+      "sku_id": "B",
+      "fdc_id": "F1",
+      "period_id": 3,
+      "cost": 1
+    },
+    {
+      "sku_id": "B",
+      "fdc_id": "F2",
+      "period_id": 3,
+      "cost": 1
+    }
+  ],
+  "fdc_fulfillment_cost": [
+    {
+      "sku_id": "A",
+      "fdc_id": "F1",
+      "zone_id": "Z1",
+      "period_id": 1,
+      "cost": 1
+    },
+    {
+      "sku_id": "A",
+      "fdc_id": "F1",
+      "zone_id": "Z2",
+      "period_id": 1,
+      "cost": 1.5
+    },
+    {
+      "sku_id": "A",
+      "fdc_id": "F2",
+      "zone_id": "Z1",
+      "period_id": 1,
+      "cost": 1.5
+    },
+    {
+      "sku_id": "A",
+      "fdc_id": "F2",
+      "zone_id": "Z2",
+      "period_id": 1,
+      "cost": 1
+    },
+    {
+      "sku_id": "B",
+      "fdc_id": "F1",
+      "zone_id": "Z1",
+      "period_id": 1,
+      "cost": 1
+    },
+    {
+      "sku_id": "B",
+      "fdc_id": "F1",
+      "zone_id": "Z2",
+      "period_id": 1,
+      "cost": 1.5
+    },
+    {
+      "sku_id": "B",
+      "fdc_id": "F2",
+      "zone_id": "Z1",
+      "period_id": 1,
+      "cost": 1.5
+    },
+    {
+      "sku_id": "B",
+      "fdc_id": "F2",
+      "zone_id": "Z2",
+      "period_id": 1,
+      "cost": 1
+    },
+    {
+      "sku_id": "A",
+      "fdc_id": "F1",
+      "zone_id": "Z1",
+      "period_id": 2,
+      "cost": 1
+    },
+    {
+      "sku_id": "A",
+      "fdc_id": "F1",
+      "zone_id": "Z2",
+      "period_id": 2,
+      "cost": 1.5
+    },
+    {
+      "sku_id": "A",
+      "fdc_id": "F2",
+      "zone_id": "Z1",
+      "period_id": 2,
+      "cost": 1.5
+    },
+    {
+      "sku_id": "A",
+      "fdc_id": "F2",
+      "zone_id": "Z2",
+      "period_id": 2,
+      "cost": 1
+    },
+    {
+      "sku_id": "B",
+      "fdc_id": "F1",
+      "zone_id": "Z1",
+      "period_id": 2,
+      "cost": 1
+    },
+    {
+      "sku_id": "B",
+      "fdc_id": "F1",
+      "zone_id": "Z2",
+      "period_id": 2,
+      "cost": 1.5
+    },
+    {
+      "sku_id": "B",
+      "fdc_id": "F2",
+      "zone_id": "Z1",
+      "period_id": 2,
+      "cost": 1.5
+    },
+    {
+      "sku_id": "B",
+      "fdc_id": "F2",
+      "zone_id": "Z2",
+      "period_id": 2,
+      "cost": 1
+    },
+    {
+      "sku_id": "A",
+      "fdc_id": "F1",
+      "zone_id": "Z1",
+      "period_id": 3,
+      "cost": 1
+    },
+    {
+      "sku_id": "A",
+      "fdc_id": "F1",
+      "zone_id": "Z2",
+      "period_id": 3,
+      "cost": 1.5
+    },
+    {
+      "sku_id": "A",
+      "fdc_id": "F2",
+      "zone_id": "Z1",
+      "period_id": 3,
+      "cost": 1.5
+    },
+    {
+      "sku_id": "A",
+      "fdc_id": "F2",
+      "zone_id": "Z2",
+      "period_id": 3,
+      "cost": 1
+    },
+    {
+      "sku_id": "B",
+      "fdc_id": "F1",
+      "zone_id": "Z1",
+      "period_id": 3,
+      "cost": 1
+    },
+    {
+      "sku_id": "B",
+      "fdc_id": "F1",
+      "zone_id": "Z2",
+      "period_id": 3,
+      "cost": 1.5
+    },
+    {
+      "sku_id": "B",
+      "fdc_id": "F2",
+      "zone_id": "Z1",
+      "period_id": 3,
+      "cost": 1.5
+    },
+    {
+      "sku_id": "B",
+      "fdc_id": "F2",
+      "zone_id": "Z2",
+      "period_id": 3,
+      "cost": 1
+    }
+  ],
+  "direct_fulfillment_cost": [
+    {
+      "sku_id": "A",
+      "zone_id": "Z1",
+      "period_id": 1,
+      "rdc_cost": 2,
+      "drop_ship_cost": 5
+    },
+    {
+      "sku_id": "A",
+      "zone_id": "Z2",
+      "period_id": 1,
+      "rdc_cost": 2,
+      "drop_ship_cost": 5
+    },
+    {
+      "sku_id": "B",
+      "zone_id": "Z1",
+      "period_id": 1,
+      "rdc_cost": 2,
+      "drop_ship_cost": 5
+    },
+    {
+      "sku_id": "B",
+      "zone_id": "Z2",
+      "period_id": 1,
+      "rdc_cost": 2,
+      "drop_ship_cost": 5
+    },
+    {
+      "sku_id": "A",
+      "zone_id": "Z1",
+      "period_id": 2,
+      "rdc_cost": 2,
+      "drop_ship_cost": 5
+    },
+    {
+      "sku_id": "A",
+      "zone_id": "Z2",
+      "period_id": 2,
+      "rdc_cost": 2,
+      "drop_ship_cost": 5
+    },
+    {
+      "sku_id": "B",
+      "zone_id": "Z1",
+      "period_id": 2,
+      "rdc_cost": 2,
+      "drop_ship_cost": 5
+    },
+    {
+      "sku_id": "B",
+      "zone_id": "Z2",
+      "period_id": 2,
+      "rdc_cost": 2,
+      "drop_ship_cost": 5
+    },
+    {
+      "sku_id": "A",
+      "zone_id": "Z1",
+      "period_id": 3,
+      "rdc_cost": 2,
+      "drop_ship_cost": 5
+    },
+    {
+      "sku_id": "A",
+      "zone_id": "Z2",
+      "period_id": 3,
+      "rdc_cost": 2,
+      "drop_ship_cost": 5
+    },
+    {
+      "sku_id": "B",
+      "zone_id": "Z1",
+      "period_id": 3,
+      "rdc_cost": 2,
+      "drop_ship_cost": 5
+    },
+    {
+      "sku_id": "B",
+      "zone_id": "Z2",
+      "period_id": 3,
+      "rdc_cost": 2,
+      "drop_ship_cost": 5
+    }
+  ],
+  "rdc_holding_cost": [
+    {
+      "sku_id": "A",
+      "period_id": 1,
+      "cost": 0.5
+    },
+    {
+      "sku_id": "B",
+      "period_id": 1,
+      "cost": 0.5
+    },
+    {
+      "sku_id": "A",
+      "period_id": 2,
+      "cost": 0.5
+    },
+    {
+      "sku_id": "B",
+      "period_id": 2,
+      "cost": 0.5
+    },
+    {
+      "sku_id": "A",
+      "period_id": 3,
+      "cost": 0.5
+    },
+    {
+      "sku_id": "B",
+      "period_id": 3,
+      "cost": 0.5
+    }
+  ],
+  "fdc_holding_cost": [
+    {
+      "sku_id": "A",
+      "fdc_id": "F1",
+      "period_id": 1,
+      "cost": 0.5
+    },
+    {
+      "sku_id": "A",
+      "fdc_id": "F2",
+      "period_id": 1,
+      "cost": 0.5
+    },
+    {
+      "sku_id": "B",
+      "fdc_id": "F1",
+      "period_id": 1,
+      "cost": 0.5
+    },
+    {
+      "sku_id": "B",
+      "fdc_id": "F2",
+      "period_id": 1,
+      "cost": 0.5
+    },
+    {
+      "sku_id": "A",
+      "fdc_id": "F1",
+      "period_id": 2,
+      "cost": 0.5
+    },
+    {
+      "sku_id": "A",
+      "fdc_id": "F2",
+      "period_id": 2,
+      "cost": 0.5
+    },
+    {
+      "sku_id": "B",
+      "fdc_id": "F1",
+      "period_id": 2,
+      "cost": 0.5
+    },
+    {
+      "sku_id": "B",
+      "fdc_id": "F2",
+      "period_id": 2,
+      "cost": 0.5
+    },
+    {
+      "sku_id": "A",
+      "fdc_id": "F1",
+      "period_id": 3,
+      "cost": 0.5
+    },
+    {
+      "sku_id": "A",
+      "fdc_id": "F2",
+      "period_id": 3,
+      "cost": 0.5
+    },
+    {
+      "sku_id": "B",
+      "fdc_id": "F1",
+      "period_id": 3,
+      "cost": 0.5
+    },
+    {
+      "sku_id": "B",
+      "fdc_id": "F2",
+      "period_id": 3,
+      "cost": 0.5
+    }
+  ]
+}
