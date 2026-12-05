@@ -24,6 +24,8 @@ def test_baseline(filename):
     try:
         model.Params.OutputFlag = 0
         model.Params.MIPGap = 0
+        model.Params.FeasibilityTol = 1e-8
+        model.Params.IntFeasTol = 1e-8
         model.optimize()
         assert model.Status == gp.GRB.OPTIMAL
         assert model.ConstrVio <= 1e-6
