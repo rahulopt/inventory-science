@@ -18,6 +18,7 @@ def main(argv=None):
     from models.deterministic import build_model
     from models.solver import SolverConfig, solve_model
     from models.solution import extract_solution
+    from models.solution_validator import validate_solution
 
     data = load_instance(args.input)
     config = SolverConfig(
@@ -28,10 +29,14 @@ def main(argv=None):
     try:
         solve_model(model, config)
         report = extract_solution(model, variables, components)
+        report["validation"] = validate_solution(data, report)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
         print(f"Status: {report['status']}; objective: {report.get('objective')}")
-        return 0 if report["solution_count"] else 2
+        print(f"Independent validation: {report['validation']['valid']}")
+        if not report["solution_count"]:
+            return 2
+        return 0 if report["validation"]["valid"] else 3
     finally:
         model.dispose()
 
