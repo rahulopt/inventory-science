@@ -120,8 +120,8 @@ Replace random demand with fixed input d, minimize Psi and retain equality (7). 
 
 For t-l_p < 1, use explicit exogenous pipeline arrivals; otherwise use the corresponding earlier procurement decision. Include procurement cost for orders placed within the horizon even if arrival is beyond it; no terminal value or extra terminal constraint in the initial baseline. These boundary conventions are proposed for our implementation and must be compared against published benchmark settings.
 
-MOQ mode published: equation (1) as printed.
-MOQ mode sku_units:
+MOQ mode `published` (default for research reproduction): equation (1) as printed. For each SKU and period, count ordered prepacks containing that SKU, not individual SKU units. This is an explicit reproduction assumption; the authors' intended interpretation has not been confirmed.
+MOQ mode `sku_units` (optional production extension, not the reproduction default):
 
 ```math
 \sum_p n_{ip}u_p^t\geq MOQ_i^t
