@@ -1,0 +1,140 @@
+{
+  "sku": [
+    {
+      "sku_id": "A",
+      "name": "SKU A"
+    }
+  ],
+  "pack": [
+    {
+      "pack_id": "PA",
+      "lead_time": 1
+    }
+  ],
+  "pack_composition": [
+    {
+      "pack_id": "PA",
+      "sku_id": "A",
+      "units_per_pack": 10
+    }
+  ],
+  "fdc": [
+    {
+      "fdc_id": "F1",
+      "capacity": 10
+    }
+  ],
+  "zone": [
+    {
+      "zone_id": "Z1",
+      "name": "Z1"
+    }
+  ],
+  "period": [
+    {
+      "period_id": 1
+    }
+  ],
+  "configuration": [
+    {
+      "singleton": "baseline",
+      "rdc_capacity": 10,
+      "moq_mode": "published",
+      "currency": "INR",
+      "period_duration": "day"
+    }
+  ],
+  "demand": [
+    {
+      "sku_id": "A",
+      "zone_id": "Z1",
+      "period_id": 1,
+      "quantity": 8
+    }
+  ],
+  "moq": [
+    {
+      "sku_id": "A",
+      "period_id": 1,
+      "minimum": 0
+    }
+  ],
+  "initial_pack_stock": [
+    {
+      "pack_id": "PA",
+      "quantity": 1
+    }
+  ],
+  "initial_rdc_stock": [
+    {
+      "sku_id": "A",
+      "quantity": 0
+    }
+  ],
+  "initial_fdc_stock": [
+    {
+      "sku_id": "A",
+      "fdc_id": "F1",
+      "quantity": 0
+    }
+  ],
+  "pipeline_arrivals": [],
+  "pack_cost": [
+    {
+      "pack_id": "PA",
+      "period_id": 1,
+      "procurement": 20,
+      "unpacking": 2,
+      "holding": 1
+    }
+  ],
+  "pack_transfer_cost": [
+    {
+      "pack_id": "PA",
+      "fdc_id": "F1",
+      "period_id": 1,
+      "cost": 3
+    }
+  ],
+  "loose_transfer_cost": [
+    {
+      "sku_id": "A",
+      "fdc_id": "F1",
+      "period_id": 1,
+      "cost": 1
+    }
+  ],
+  "fdc_fulfillment_cost": [
+    {
+      "sku_id": "A",
+      "fdc_id": "F1",
+      "zone_id": "Z1",
+      "period_id": 1,
+      "cost": 1
+    }
+  ],
+  "direct_fulfillment_cost": [
+    {
+      "sku_id": "A",
+      "zone_id": "Z1",
+      "period_id": 1,
+      "rdc_cost": 2,
+      "drop_ship_cost": 5
+    }
+  ],
+  "rdc_holding_cost": [
+    {
+      "sku_id": "A",
+      "period_id": 1,
+      "cost": 0.5
+    }
+  ],
+  "fdc_holding_cost": [
+    {
+      "sku_id": "A",
+      "fdc_id": "F1",
+      "period_id": 1,
+      "cost": 0.5
+    }
+  ]
+}
