@@ -17,7 +17,7 @@ Production names below map to the research notation. These are proposed logical 
 | n | pack_composition | SKU, pack | integer units per pack |
 | l | procurement_lead_time | pack | integer periods |
 | d | customer_demand | SKU, zone, period | real units |
-| MOQ | minimum_order_commitment | SKU, period | interpretation pending |
+| MOQ | minimum_order_commitment | SKU, period | pack count by default; SKU units only in optional production mode |
 | Y | rdc_capacity | RDC | SKU units |
 | Z | fdc_capacity | FDC | SKU units |
 
